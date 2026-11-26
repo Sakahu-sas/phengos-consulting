@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications | Admin Workspace</title>
+  <meta name="theme-color" content="#071d3a">
+  <link rel="icon" type="image/png" href="/assets/icons/PC.fav.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="dashboard-body">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-top">
+      <a class="brand brand-light" href="/admin/"><img class="brand-logo" src="/assets/icons/PC.jpeg" alt="Phengos Consulting logo"><span class="brand-copy"><strong>Phengos Consulting</strong><small>Admin workspace</small></span></a>
+      <button class="admin-menu-toggle" type="button" aria-label="Toggle admin navigation" aria-expanded="false" aria-controls="admin-sidebar-nav">☰</button>
+    </div>
+    <nav class="sidebar-nav" id="admin-sidebar-nav" aria-label="Admin navigation">
+      <p class="sidebar-label">WORKSPACE</p>
+      <a class="side-link" href="/admin/dashboard.html">▦ &nbsp; Dashboard</a>
+      <a class="side-link" href="#">▤ &nbsp; Pages</a>
+      <a class="side-link" href="#">✎ &nbsp; Posts &amp; updates</a>
+      <a class="side-link selected" href="/admin/publications.html">▣ &nbsp; Publications</a>
+      <a class="side-link" href="#">☆ &nbsp; Reviews</a>
+      <a class="side-link" href="/admin/media.html">▧ &nbsp; Media library</a>
+      <p class="sidebar-label">ADMINISTRATION</p>
+      <a class="side-link" href="#">♙ &nbsp; Users &amp; roles</a>
+      <a class="side-link" href="#">⚙ &nbsp; Settings</a>
+      <a class="side-link" href="/pages/publications.html">↗ &nbsp; View publications</a>
+      <div class="sidebar-user"><span class="avatar">AD</span><span><strong>Administrator</strong><small>Preview account</small></span></div>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow eyebrow-dark">CONTENT MANAGEMENT</p>
+        <h1>Publications</h1>
+      </div>
+      <div class="header-actions">
+        <a class="button button-outline-dark" href="/admin/dashboard.html">← Dashboard</a>
+        <a class="button button-gold" href="/pages/publications.html">View public page ↗</a>
+      </div>
+    </header>
+
+    <section class="stats-grid admin-pub-stats">
+      <article class="stat-card"><span>Total publications</span><strong id="stat-total">0</strong><small>All records in preview store</small></article>
+      <article class="stat-card"><span>Published</span><strong id="stat-published">0</strong><small>Visible on public site</small></article>
+      <article class="stat-card"><span>Drafts</span><strong id="stat-drafts">0</strong><small>Hidden from visitors</small></article>
+      <article class="stat-card"><span>Categories</span><strong id="stat-categories">0</strong><small>Active document types</small></article>
+    </section>
+
+    <section class="admin-pub-layout">
+      <article class="panel">
+        <div class="panel-heading">
+          <h2 id="form-heading">Add publication</h2>
+          <span class="status-pill" id="edit-badge" hidden>Editing</span>
+        </div>
+        <form id="pub-form" class="admin-form">
+          <input type="hidden" id="pub-id">
+          <label for="pub-title">Title</label>
+          <input id="pub-title" type="text" required placeholder="e.g. Annual Impact Report 2026">
+
+          <div class="form-two-col">
+            <div>
+              <label for="pub-category">Category</label>
+              <select id="pub-category">
+                <option value="Annual Report">Annual Report</option>
+                <option value="Policy Brief">Policy Brief</option>
+                <option value="Guide">Guide</option>
+                <option value="Research">Research</option>
+              </select>
+            </div>
+            <div>
+              <label for="pub-year-input">Year</label>
+              <input id="pub-year-input" type="number" min="1990" max="2100" required value="2026">
+            </div>
+          </div>
+
+          <label for="pub-summary">Summary</label>
+          <textarea id="pub-summary" rows="3" required placeholder="Brief description shown on the public publications page..."></textarea>
+
+          <div class="form-two-col">
+            <div>
+              <label for="pub-file-input">Document file</label>
+              <input id="pub-file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+              <p class="field-hint" id="pub-file-meta">No file chosen yet</p>
+            </div>
+            <div>
+              <label for="pub-file-url">Document URL (optional)</label>
+              <input id="pub-file-url" type="url" placeholder="https://example.com/report.pdf">
+            </div>
+          </div>
+
+          <label for="pub-status">Visibility</label>
+          <select id="pub-status">
+            <option value="published">Published (live)</option>
+            <option value="draft">Draft (hidden)</option>
+          </select>
+
+          <div class="form-actions">
+            <button class="button button-gold" type="submit" id="pub-submit-btn">Save publication</button>
+            <button class="button button-outline-dark" type="button" id="pub-cancel-btn" hidden>Cancel</button>
+          </div>
+          <p class="form-message" id="pub-form-msg" role="status"></p>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Manage publications</h2>
+          <button type="button" class="text-btn" id="reset-demo-btn">Reset demo data</button>
+        </div>
+        <div class="admin-filter-row">
+          <input id="admin-pub-search" type="search" placeholder="Filter by title or category...">
+          <select id="admin-pub-status">
+            <option value="all">All statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Drafts</option>
+          </select>
+        </div>
+        <div class="admin-pub-list" id="admin-pub-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official reports, policy briefs, guides and resources from Phengos Consulting.">
+  <title>Publications | Phengos Consulting</title>
+  <meta name="theme-color" content="#071d3a">
+  <link rel="icon" type="image/png" href="/assets/icons/PC.fav.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/public.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Phengos Consulting home">
+      <img class="brand-logo" src="/assets/icons/PC.jpeg" alt="Phengos Consulting logo">
+      <span class="brand-copy"><strong>Phengos Consulting</strong><small>Building a better future</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/pages/about.html">About</a>
+      <a href="/pages/services.html">Services</a>
+      <a href="/pages/news.html">News & Updates</a>
+      <a class="active" href="/pages/publications.html">Publications</a>
+      <a href="/pages/contact.html">Contact</a>
+    </nav>
+    <a class="button button-gold header-cta" href="/pages/contact.html">Get in touch <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main class="simple-page section-wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">RESOURCES</p>
+        <h1>Publications &amp; resources</h1>
+        <p class="hero-lede">Browse official reports, policy briefs, guides and research documents published by our team.</p>
+      </div>
+      <span class="pub-count" id="pub-count">0 publications</span>
+    </div>
+
+    <section class="pub-controls" aria-label="Filter publications">
+      <div class="pub-search-row">
+        <label class="sr-only" for="pub-search">Search publications</label>
+        <input id="pub-search" type="search" placeholder="Search by title, topic or keyword...">
+        <label class="sr-only" for="pub-year">Filter by year</label>
+        <select id="pub-year">
+          <option value="all">All years</option>
+        </select>
+      </div>
+      <div class="pub-categories" id="pub-categories" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="pub-grid" id="publications-grid" aria-live="polite"></section>
+  </main>
+
+  <div class="pub-modal" id="pub-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="pub-modal-backdrop" data-close-modal></div>
+    <div class="pub-modal-card">
+      <button type="button" class="pub-modal-close" data-close-modal aria-label="Close modal">✕</button>
+      <span class="pub-badge" id="modal-category"></span>
+      <h2 id="modal-title"></h2>
+      <p class="muted" id="modal-meta"></p>
+      <p id="modal-summary"></p>
+      <p class="muted" id="modal-note"></p>
+      <div class="pub-modal-actions">
+        <a class="button button-gold" id="modal-download" href="#">Open document <span>↗</span></a>
+        <button type="button" class="button button-outline pub-close-btn" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-bottom">
+      <span>© <span class="year"></span> Phengos Consulting</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/publications.js"></script>
+</body>
+</html>

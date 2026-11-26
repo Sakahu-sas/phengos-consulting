@@ -1,0 +1,16 @@
+{
+  "name": "Phengos Consulting",
+  "short_name": "Phen Cons",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#071d3a",
+  "icons": [
+    {
+      "src": "/assets/icons/PC.fav.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

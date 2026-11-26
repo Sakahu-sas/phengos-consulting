@@ -1,0 +1,11 @@
+:root{
+  --navy-950:#06172d;--navy-900:#071d3a;--navy-800:#102b50;--navy-700:#173b67;
+  --gold-500:#d6a832;--gold-400:#e5bd58;--white:#fff;--surface:#f3f5f8;
+  --ink:#152238;--muted:#687589;--border:#dfe5ec;
+  --font-main:'Inter',Arial,sans-serif;
+  --h1-size:clamp(2.25rem,4.2vw,3.5rem);--h2-size:1.75rem;--h3-size:1.25rem;
+  --body-size:1rem;--small-size:.875rem;
+  --weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-extrabold:800;
+  --content-width:1180px;--radius-sm:8px;--radius-md:14px;--radius-lg:22px;
+  --shadow-soft:0 16px 45px rgba(7,29,58,.09);
+}

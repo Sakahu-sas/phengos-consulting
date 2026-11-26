@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Library | Admin Workspace</title>
+  <meta name="theme-color" content="#071d3a">
+  <link rel="icon" type="image/png" href="/assets/icons/PC.fav.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="dashboard-body">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-top">
+      <a class="brand brand-light" href="/admin/"><img class="brand-logo" src="/assets/icons/PC.jpeg" alt="Phengos Consulting logo"><span class="brand-copy"><strong>Phengos Consulting</strong><small>Admin workspace</small></span></a>
+      <button class="admin-menu-toggle" type="button" aria-label="Toggle admin navigation" aria-expanded="false" aria-controls="admin-sidebar-nav">☰</button>
+    </div>
+    <nav class="sidebar-nav" id="admin-sidebar-nav" aria-label="Admin navigation">
+      <p class="sidebar-label">WORKSPACE</p>
+      <a class="side-link" href="/admin/dashboard.html">▦ &nbsp; Overview</a>
+      <a class="side-link" href="#">▤ &nbsp; Pages</a>
+      <a class="side-link" href="#">✎ &nbsp; News &amp; updates</a>
+      <a class="side-link" href="/admin/publications.html">▣ &nbsp; Publications</a>
+      <a class="side-link" href="#">☆ &nbsp; Reviews</a>
+      <a class="side-link selected" href="/admin/media.html">▧ &nbsp; Media library</a>
+      <p class="sidebar-label">ADMINISTRATION</p>
+      <a class="side-link" href="#">♙ &nbsp; Users &amp; roles</a>
+      <a class="side-link" href="#">⚙ &nbsp; Settings</a>
+      <a class="side-link" href="/">↗ &nbsp; View website</a>
+      <div class="sidebar-user"><span class="avatar">AD</span><span><strong>Administrator</strong><small>Preview account</small></span></div>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow eyebrow-dark">ASSET MANAGEMENT</p>
+        <h1>Media library</h1>
+      </div>
+      <div class="header-actions">
+        <a class="button button-outline-dark" href="/admin/dashboard.html">← Dashboard</a>
+        <a class="button button-gold" href="/admin/publications.html">Publications ↗</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total files</span><strong id="media-stat-total">0</strong><small>All stored assets</small></article>
+      <article class="stat-card"><span>Images</span><strong id="media-stat-images">0</strong><small>Photos &amp; graphics</small></article>
+      <article class="stat-card"><span>Documents</span><strong id="media-stat-docs">0</strong><small>PDFs &amp; reports</small></article>
+      <article class="stat-card"><span>Total size</span><strong id="media-stat-size">0 KB</strong><small>Preview inventory</small></article>
+    </section>
+
+    <section class="admin-pub-layout">
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Upload or add asset</h2>
+          <span class="muted">Images &amp; documents</span>
+        </div>
+        <form id="media-form" class="admin-form">
+          <label for="media-file-input">Choose file(s)</label>
+          <input id="media-file-input" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+          <p class="field-hint" id="media-file-meta">Select one or more files to read name and size automatically.</p>
+
+          <label for="media-alt">Label / Alt text (optional)</label>
+          <input id="media-alt" type="text" placeholder="Describe the image or document...">
+
+          <label for="media-url">External URL (optional)</label>
+          <input id="media-url" type="url" placeholder="https://example.com/asset.pdf">
+
+          <div class="form-actions">
+            <button class="button button-gold" type="submit">Add to library</button>
+          </div>
+          <p class="form-message" id="media-form-msg" role="status"></p>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Library assets</h2>
+          <button type="button" class="text-btn" id="media-reset-btn">Reset demo data</button>
+        </div>
+        <div class="admin-filter-row">
+          <input id="media-search" type="search" placeholder="Search by filename or label...">
+          <select id="media-type-filter">
+            <option value="all">All types</option>
+            <option value="image">Images</option>
+            <option value="document">Documents</option>
+          </select>
+        </div>
+        <div class="media-grid" id="media-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/assets/js/store.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
