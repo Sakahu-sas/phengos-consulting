@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Book</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 15px;
+      background-color: #f9f9f9;
+    }
+    h1 { text-align: center; }
+    form, .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #004494; }
+    #error-msg {
+      color: #b30000;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .contact-card {
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* Different background for business contacts */
+    .business-contact {
+      background-color: #e6f2ff;
+      border-color: #99c2ff;
+    }
+    .delete-btn {
+      background-color: #cc0000;
+      padding: 6px 12px;
+    }
+    .delete-btn:hover { background-color: #990000; }
+  </style>
+</head>
+<body>
+
+  <h1>Contact Book</h1>
+
+  <form id="contact-form">
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="phone" placeholder="Phone Number" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="text" id="company" placeholder="Company (Optional)">
+    <button type="submit">Add Contact</button>
+  </form>
+
+  <div id="error-msg"></div>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search contacts by name...">
+  </div>
+
+  <div id="contact-list"></div>
+
+  <script>
+    // Base Contact Class
+    class Contact {
+      constructor(name, phone, email) {
+        this.name = name;
+        this.phone = phone;
+        this.email = email;
+      }
+
+      display() {
+        return `
+          <div>
+            <strong>${this.name}</strong><br>
+            Phone: ${this.phone} | Email: ${this.email}
+          </div>
+        `;
+      }
+    }
+
+    // BusinessContact Subclass
+    class BusinessContact extends Contact {
+      constructor(name, phone, email, company) {
+        super(name, phone, email);
+        this.company = company;
+      }
+
+      display() {
+        return `
+          <div>
+            <strong>${this.name}</strong> <em>(${this.company})</em><br>
+            Phone: ${this.phone} | Email: ${this.email}
+          </div>
+        `;
+      }
+    }
+
+    // ContactBook Manager Class
+    class ContactBook {
+      constructor() {
+        this.contacts = this.loadContacts();
+      }
+
+      add(contact) {
+        if (!contact.name.trim()) {
+          throw new Error("Contact name cannot be empty.");
+        }
+        const exists = this.contacts.some(c => c.phone === contact.phone);
+        if (exists) {
+          throw new Error("A contact with this phone number already exists.");
+        }
+        this.contacts.push(contact);
+        this.saveContacts();
+      }
+
+      delete(phone) {
+        this.contacts = this.contacts.filter(c => c.phone !== phone);
+        this.saveContacts();
+      }
+
+      search(query) {
+        return this.contacts.filter(c =>
+          c.name.toLowerCase().includes(query.toLowerCase())
+        );
+      }
+
+      saveContacts() {
+        localStorage.setItem("contacts", JSON.stringify(this.contacts));
+      }
+
+      loadContacts() {
+        const data = JSON.parse(localStorage.getItem("contacts")) || [];
+        // Re-instantiate proper class objects so methods like display() work
+        return data.map(item =>
+          item.company
+            ? new BusinessContact(item.name, item.phone, item.email, item.company)
+            : new Contact(item.name, item.phone, item.email)
+        );
+      }
+    }
+
+    // UI Logic
+    const book = new ContactBook();
+    const form = document.getElementById("contact-form");
+    const listDiv = document.getElementById("contact-list");
+    const searchInput = document.getElementById("search");
+    const errorDiv = document.getElementById("error-msg");
+
+    function renderContacts(contactsToRender) {
+      listDiv.innerHTML = "";
+      contactsToRender.forEach(contact => {
+        const card = document.createElement("div");
+        card.className = "contact-card" + (contact instanceof BusinessContact ? " business-contact" : "");
+        card.innerHTML = contact.display();
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => handleDelete(contact.phone));
+
+        card.appendChild(deleteBtn);
+        listDiv.appendChild(card);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorDiv.textContent = "";
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const company = document.getElementById("company").value.trim();
+
+      const contact = company
+        ? new BusinessContact(name, phone, email, company)
+        : new Contact(name, phone, email);
+
+      try {
+        book.add(contact);
+        form.reset();
+        renderContacts(book.search(searchInput.value));
+      } catch (error) {
+        errorDiv.textContent = error.message;
+      }
+    });
+
+    function handleDelete(phone) {
+      book.delete(phone);
+      renderContacts(book.search(searchInput.value));
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderContacts(book.search(searchInput.value));
+    });
+
+    // Initial render
+    renderContacts(book.contacts);
+  </script>
+
+</body>
+</html>
