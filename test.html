@@ -225,3 +225,126 @@
 
 </body>
 </html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nigerian Phone Number Validator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 15px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      font-size: 22px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    input, button {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #0056b3;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004494;
+    }
+    #result {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      display: none;
+    }
+    #result.success {
+      display: block;
+      background-color: #e6f4ea;
+      color: #137333;
+      border: 1px solid #a8dab5;
+    }
+    #result.error {
+      display: block;
+      background-color: #fce8e6;
+      color: #b30000;
+      border: 1px solid #f5c2c0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Nigerian Phone Number Validator</h1>
+
+  <form id="phone-form">
+    <label for="phone">Phone Number</label>
+    <input
+      type="text"
+      id="phone"
+      placeholder="e.g. 07034188591 or +2347034188591"
+      required
+    >
+    <button type="submit">Validate &amp; Format</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById("phone-form");
+    const phoneInput = document.getElementById("phone");
+    const resultDiv = document.getElementById("result");
+
+    // Matches Nigerian mobile numbers starting with 0 or +234
+    // followed by 70, 80, 81, 90, or 91 and 8 more digits.
+    const nigerianPhoneRegex = /^(?:\+234|0)[789][01]\d{8}$/;
+
+    function formatNigerianPhone(rawInput) {
+      // Remove spaces and hyphens before validating
+      const cleaned = rawInput.trim().replace(/[\s-]+/g, "");
+
+      if (!nigerianPhoneRegex.test(cleaned)) {
+        throw new Error(
+          "Invalid Nigerian phone number. Enter a valid number starting with 0 or +234 (e.g. 07034188591 or +2347034188591)."
+        );
+      }
+
+      // Normalize leading '0' to '+234'
+      return cleaned.startsWith("0") ? "+234" + cleaned.slice(1) : cleaned;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      resultDiv.className = "";
+
+      try {
+        const formatted = formatNigerianPhone(phoneInput.value);
+        resultDiv.textContent = `Valid Phone Number: ${formatted}`;
+        resultDiv.classList.add("success");
+      } catch (error) {
+        resultDiv.textContent = error.message;
+        resultDiv.classList.add("error");
+      }
+    });
+  </script>
+
+</body>
+</html>
